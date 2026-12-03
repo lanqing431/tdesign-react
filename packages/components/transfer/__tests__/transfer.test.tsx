@@ -162,3 +162,17 @@ describe('Transfer', () => {
     });
   });
 });
+
+test('does not count checked rows hidden by search toward the select-all state', () => {
+  const { container } = render(
+    <Transfer
+      search
+      showCheckAll
+      data={[{ value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana' }]}
+      checked={['apple']}
+    />,
+  );
+  const search = container.querySelector('.t-transfer__search-wrapper input');
+  fireEvent.change(search!, { target: { value: 'Banana' } });
+  expect(container.querySelector('.t-transfer__list-header input[type="checkbox"]')).not.toBeChecked();
+});

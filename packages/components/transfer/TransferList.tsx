@@ -58,7 +58,8 @@ const TransferList: React.FunctionComponent<TransferListProps> = (props) => {
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const [indeterminate, allChecked] = useMemo(() => {
-    const activeLen = checked.length;
+    const checkedValues = new Set(checked);
+    const activeLen = notDisabledData.filter((item) => checkedValues.has(item.value)).length;
     const notLen = notDisabledData.length;
     return [activeLen && activeLen < notLen, activeLen && activeLen === notLen];
   }, [checked, notDisabledData]);
