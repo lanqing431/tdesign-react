@@ -34,6 +34,23 @@ describe('Switch', () => {
       expect(queryByText('关')).toBeInTheDocument();
     });
 
+    test('function labels receive the current uncontrolled value', () => {
+      const { getByRole, getByText, rerender } = render(
+        <Switch defaultValue={false} label={({ value }) => String(value)} />,
+      );
+      const control = getByRole('switch');
+      expect(getByText('false')).toBeInTheDocument();
+      fireEvent.click(control);
+      expect(getByText('true')).toBeInTheDocument();
+
+      rerender(
+        <Switch label={[({ value }) => `Active: ${value}`, ({ value }) => `Inactive: ${value}`]} />,
+      );
+      expect(getByText('Active: true')).toBeInTheDocument();
+      fireEvent.click(control);
+      expect(getByText('Inactive: false')).toBeInTheDocument();
+    });
+
     test('disabled', async () => {
       const { container } = render(<Switch disabled />);
       expect(container.firstChild).toBeDisabled();

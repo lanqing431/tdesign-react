@@ -39,14 +39,16 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>((originalProps, 
   const initChecked = defaultValue === activeValue || value === activeValue;
   const [innerChecked, setInnerChecked] = useState(initChecked);
 
+  const labelValue = value ?? (innerChecked ? activeValue : inactiveValue);
+
   const contentNode = React.useMemo<React.ReactNode>(() => {
     if (Array.isArray(label)) {
       const [activeContent = '', inactiveContent = ''] = label;
       const content = innerChecked ? activeContent : inactiveContent;
-      return parseTNode(content, { value });
+      return parseTNode(content, { value: labelValue });
     }
-    return parseTNode(label, { value });
-  }, [label, innerChecked, value]);
+    return parseTNode(label, { value: labelValue });
+  }, [label, innerChecked, labelValue]);
 
   const handleChange = (e: React.MouseEvent) => {
     !isControlled && setInnerChecked(!innerChecked);
