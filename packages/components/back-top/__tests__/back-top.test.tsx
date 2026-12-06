@@ -45,6 +45,17 @@ describe('BackTop', () => {
     });
   });
 
+  test('shows immediately in a container that is already scrolled', () => {
+    const scrollContainer = document.createElement('div');
+    scrollContainer.scrollTop = 150;
+    const { container, rerender } = render(<BackTop container={() => scrollContainer} visibleHeight={100} />);
+    expect(container.firstChild).toHaveClass('t-back-top--show');
+
+    const unscrolledContainer = document.createElement('div');
+    rerender(<BackTop container={() => unscrolledContainer} visibleHeight={100} />);
+    expect(container.firstChild).not.toHaveClass('t-back-top--show');
+  });
+
   describe('events', () => {
     test('onClick', () => {
       const fn = vi.fn();

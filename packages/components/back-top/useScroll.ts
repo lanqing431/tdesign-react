@@ -24,6 +24,7 @@ const useScroll = (props: UseScrollProps) => {
         setScrollTop((target as HTMLElement).scrollTop);
       }
     };
+    setPosition();
     target.addEventListener('scroll', setPosition);
     return () => {
       target.removeEventListener('scroll', setPosition);
