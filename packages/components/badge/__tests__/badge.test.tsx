@@ -22,6 +22,18 @@ describe('Badge', () => {
       });
     });
 
+    test('preserves CSS units and numeric strings in badge offsets', () => {
+      const badge = renderBadge(<Badge offset={['10em', '8rem']} count={1}>Label</Badge>);
+      const marker = badge.lastElementChild as HTMLElement;
+      expect(marker.style.right).toBe('10em');
+      expect(marker.style.marginTop).toBe('8rem');
+
+      const numeric = renderBadge(<Badge offset={['12', -4]} count={1}>Label</Badge>);
+      const numericMarker = numeric.lastElementChild as HTMLElement;
+      expect(numericMarker.style.right).toBe('12px');
+      expect(numericMarker.style.marginTop).toBe('-4px');
+    });
+
     test('color', async () => {
       expect(renderBadge(<Badge color="red" count={1} />)).toHaveStyle({
         'background-color': 'rgb(255, 0, 0)',

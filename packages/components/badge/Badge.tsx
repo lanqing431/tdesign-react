@@ -10,6 +10,11 @@ import type { TdBadgeProps } from './type';
 
 export interface BadgeProps extends TdBadgeProps, StyledProps {}
 
+function normalizeOffset(value: string | number) {
+  const numeric = Number(value);
+  return Number.isNaN(numeric) ? value : numeric;
+}
+
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
   const {
     color,
@@ -55,10 +60,10 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
     }
     if (offset) {
       if (offset[0]) {
-        mergedStyle.right = +offset[0];
+        mergedStyle.right = normalizeOffset(offset[0]);
       }
       if (offset[1]) {
-        mergedStyle.marginTop = +offset[1];
+        mergedStyle.marginTop = normalizeOffset(offset[1]);
       }
     }
     return mergedStyle;
