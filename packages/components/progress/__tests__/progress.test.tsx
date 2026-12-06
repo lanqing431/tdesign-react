@@ -86,6 +86,11 @@ describe('Progress', () => {
       expect(instance.querySelector('[data-testid="custom-label"]')).toBeTruthy();
     });
 
+    test.each(['Uploading', 0])('renders a custom plump label of %s', (label) => {
+      const { container } = render(<Progress theme="plump" percentage={50} label={label} />);
+      expect(container.querySelector('.t-progress__info')).toHaveTextContent(String(label));
+    });
+
     test('theme[plump] and label[false]', async () => {
       const testId = 'progress plump no label';
       const { getByTestId } = render(

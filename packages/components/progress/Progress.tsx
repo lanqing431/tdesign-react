@@ -1,4 +1,4 @@
-import React, { forwardRef, isValidElement, useCallback, useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import {
   CheckCircleFilledIcon as TdCheckCircleFilledIcon,
@@ -253,18 +253,18 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>((props, ref) => {
       >
         {labelPosition === 'inside' ? (
           <div ref={innerRef} className={`${classPrefix}-progress__inner`} style={barStyle}>
-            {label && (
+            {(label || label === 0) && (
               <div ref={labelRef} className={`${classPrefix}-progress__info`} style={{ color: '#fff' }}>
-                {isValidElement(label) ? label : `${percentage}%`}
+                {label === true ? `${percentage}%` : label}
               </div>
             )}
           </div>
         ) : (
           <>
             <div ref={innerRef} className={`${classPrefix}-progress__inner`} style={barStyle}></div>
-            {label && (
+            {(label || label === 0) && (
               <div ref={labelRef} className={`${classPrefix}-progress__info`}>
-                {isValidElement(label) ? label : `${percentage}%`}
+                {label === true ? `${percentage}%` : label}
               </div>
             )}
           </>
