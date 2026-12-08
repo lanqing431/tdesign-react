@@ -82,14 +82,14 @@ const Space = React.forwardRef<HTMLDivElement, SpaceProps>((originalProps, ref) 
   }, [style, size, needPolyfill]);
 
   const childrenNode = React.useMemo<React.ReactNode[]>(() => {
-    const children = toArray(props.children);
-    const childCount = React.Children.count(children);
+    const children = toArray(props.children).filter((child) => !EMPTY_NODE.includes(child));
+    const childCount = children.length;
     return React.Children.map(children, (child, index) => {
       // filter last child
       const showSeparator = index + 1 !== childCount && separator;
       return (
         <>
-          {EMPTY_NODE.includes(child) ? null : <div className={`${classPrefix}-space-item`}>{child}</div>}
+          <div className={`${classPrefix}-space-item`}>{child}</div>
           {showSeparator && <div className={`${classPrefix}-space-item-separator`}>{separator}</div>}
         </>
       );

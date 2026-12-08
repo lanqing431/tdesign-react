@@ -135,3 +135,23 @@ describe('Space', () => {
     });
   });
 });
+
+test('inserts separators only between children that render a space item', () => {
+  const { container } = render(
+    <Space separator={<span>|</span>}>
+      {''}
+      <span>First</span>
+      {false}
+      {''}
+      <>
+        {null}
+        {0}
+      </>
+      {''}
+    </Space>,
+  );
+
+  expect(Array.from(container.querySelectorAll('.t-space-item'), (node) => node.textContent)).toEqual(['First', '0']);
+  expect(container.querySelectorAll('.t-space-item-separator')).toHaveLength(1);
+  expect(container.firstElementChild?.textContent).toBe('First|0');
+});
